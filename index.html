@@ -1,467 +1,1263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Тишина — частная резиденция на Алтае. Звенящая тишина высокогорья и привычный комфорт для семьи, друзей и закрытого круга.">
-  <title>Тишина — частная резиденция на Алтае</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сверхточно — сервис навигационных коррекций и бортовое устройство «Вектор» для производителей оборудования, интеграторов и дилеров.">
+  <meta name="theme-color" content="#071411">
+  <title>Сверхточно Вектор — точное позиционирование для вашей техники</title>
   <style>
     :root {
-      --bg-deep: #0c100e;
-      --bg-card: #141a16;
-      --bg-elevated: #1a221c;
-      --text: #ebe6dc;
-      --text-muted: #9a9488;
-      --accent: #c9a96e;
-      --accent-soft: rgba(201, 169, 110, 0.15);
-      --sage: #6d8b72;
-      --border: rgba(235, 230, 220, 0.08);
-      --max-w: 1120px;
-      --radius: 12px;
-      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --ink: #10201c;
+      --muted: #5c6e68;
+      --line: #dce6e1;
+      --paper: #f5f8f6;
+      --white: #fff;
+      --night: #071411;
+      --night-2: #0c211b;
+      --green: #1ece87;
+      --green-dark: #0b8255;
+      --lime: #b9ef68;
+      --amber: #ffca66;
+      --blue: #85d8ff;
+      --radius: 24px;
+      --shadow: 0 20px 60px rgba(7, 20, 17, .11);
+      --max: 1180px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Manrope', system-ui, sans-serif;
-      background: var(--bg-deep);
-      color: var(--text);
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-size: 17px;
       line-height: 1.65;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: var(--accent); text-decoration: none; transition: opacity var(--transition); }
-    a:hover { opacity: 0.85; }
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .container { width: min(100% - 2.5rem, var(--max-w)); margin-inline: auto; }
-
-    nav {
+    body::before {
+      content: "";
       position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.25rem 0;
-      background: rgba(12, 16, 14, 0.92);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      inset: 0;
+      pointer-events: none;
+      opacity: .025;
+      z-index: 20;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text); }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; }
-    .nav-links a:hover { color: var(--text); opacity: 1; }
-    .nav-cta { display: inline-block; padding: 0.55rem 1.25rem; border: 1px solid var(--accent); color: var(--accent) !important; border-radius: 999px; font-size: 0.8rem !important; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+    ::selection { background: var(--green); color: var(--night); }
+
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .section { padding: 110px 0; }
+    .section--white { background: var(--white); }
+    .section--dark { color: var(--white); background: var(--night); }
+    .section--compact { padding: 74px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+      box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 13%, transparent);
+    }
+    .section--dark .eyebrow { color: var(--green); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+    h1 { margin-bottom: 26px; font-size: clamp(48px, 7vw, 92px); }
+    h2 { margin-bottom: 22px; font-size: clamp(38px, 5vw, 64px); }
+    h3 { margin-bottom: 14px; font-size: clamp(23px, 2.5vw, 31px); }
+    .lead {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 24px);
+      line-height: 1.55;
+    }
+    .section--dark .lead { color: #b6c9c2; }
+    .section-head { margin-bottom: 54px; }
+    .section-head--split {
+      display: grid;
+      grid-template-columns: 1fr .75fr;
+      gap: 60px;
+      align-items: end;
+    }
+    .section-head--split .lead { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--green-dark); }
+    .fineprint { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 10;
+      color: var(--white);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 88px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+    .logo-mark {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+    }
+    .logo-mark::before,
+    .logo-mark::after {
+      position: absolute;
+      background: var(--green);
+      content: "";
+    }
+    .logo-mark::before { top: 14px; left: -7px; width: 44px; height: 2px; }
+    .logo-mark::after { top: -7px; left: 14px; width: 2px; height: 44px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: #cfddd8;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .nav-cta {
+      padding: 11px 17px;
+      color: var(--night);
+      background: var(--green);
+      border-radius: 999px;
+    }
 
     .hero {
       position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 5rem;
+      min-height: 840px;
       overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 76% 28%, rgba(30, 206, 135, .17), transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(133, 216, 255, .12), transparent 24%),
+        var(--night);
     }
-    .hero-bg {
+    .hero::before {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(to top, var(--bg-deep) 0%, rgba(12, 16, 14, 0.50) 45%, rgba(12, 16, 14, 0.25) 100%),
-        var(--hero-image) center/cover no-repeat;
+      opacity: .12;
+      content: "";
+      background-image:
+        linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to right, transparent 0, #000 50%, #000 100%);
+      transform: perspective(700px) rotateX(62deg) scale(1.6) translateY(9%);
+      transform-origin: center bottom;
     }
-    .hero-content { position: relative; z-index: 1; padding-top: 8rem; }
-    .hero-badge {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--border);
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 30px;
+      align-items: center;
+      min-height: 840px;
+      padding-top: 95px;
+    }
+    .hero-copy { position: relative; z-index: 2; padding: 70px 0; }
+    .hero h1 span { color: var(--green); }
+    .hero .lead { max-width: 670px; color: #c1d2cc; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+      font-size: 15px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button--primary { color: var(--night); background: var(--green); }
+    .button--primary:hover { background: #39df9a; }
+    .button--ghost { color: var(--white); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.05); }
+    .button--light { color: var(--ink); background: var(--white); }
+    .button--outline { color: var(--ink); border-color: var(--line); background: transparent; }
+    .button svg { width: 17px; }
+    .release {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: fit-content;
+      max-width: 620px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 202, 102, .28);
+      border-radius: 14px;
+      color: #edf5f2;
+      background: rgba(255, 202, 102, .07);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .release-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 6px rgba(255,202,102,.1);
+    }
+
+    .hero-visual { position: relative; min-height: 570px; }
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .orbit::before, .orbit::after {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: inherit;
+      content: "";
+    }
+    .orbit::before { inset: 54px; }
+    .orbit::after { inset: 116px; }
+    .device {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+      width: 230px;
+      height: 290px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #17372d, #091713 65%);
+      box-shadow: 0 35px 90px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.12);
+      transform: translate(-50%, -50%) rotate(-7deg);
+    }
+    .device::before {
+      display: block;
+      width: 54px;
+      height: 4px;
+      margin: 0 auto 42px;
+      border-radius: 99px;
+      background: #2f5146;
+      content: "";
+    }
+    .device-brand { font-size: 19px; font-weight: 800; }
+    .device-status {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .device-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .device-status i:nth-child(2) { background: var(--blue); box-shadow: 0 0 12px var(--blue); }
+    .device-status i:nth-child(3) { background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+    .device-screen {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      padding: 15px;
+      border: 1px solid #294a3f;
+      border-radius: 14px;
+      color: #9eb8af;
+      background: #07120f;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .device-screen b { color: var(--green); font-weight: 500; }
+    .signal-node {
+      position: absolute;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 20px;
+      color: var(--white);
+      background: rgba(9, 28, 22, .88);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .node-lte { top: 80px; right: 40px; }
+    .node-lband { bottom: 90px; left: 10px; }
+    .node-rtk { right: 10px; bottom: 80px; }
+    .node-cors { top: 75px; left: 55px; }
+    .signal-path {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 180px;
+      height: 1px;
+      z-index: 2;
+      background: linear-gradient(90deg, transparent, var(--green));
+      transform-origin: left center;
+    }
+    .path-1 { transform: rotate(-48deg); }
+    .path-2 { transform: rotate(50deg); }
+    .path-3 { transform: rotate(138deg); }
+    .path-4 { transform: rotate(220deg); }
+
+    .metrics {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      background: #0a1b16;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric {
+      padding: 30px 28px;
+      border-left: 1px solid rgba(255,255,255,.08);
+    }
+    .metric:first-child { border-left: 0; }
+    .metric strong { display: block; color: var(--green); font-size: 22px; line-height: 1.2; }
+    .metric span { color: #9ab0a8; font-size: 13px; }
+
+    .usp {
+      position: relative;
+      overflow: hidden;
+      padding: 62px;
+      border-radius: 34px;
+      color: var(--white);
+      background: linear-gradient(130deg, #0d3529, #071713);
+      box-shadow: var(--shadow);
+    }
+    .usp::after {
+      position: absolute;
+      top: -110px;
+      right: -90px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(30,206,135,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(30,206,135,.04), 0 0 0 110px rgba(30,206,135,.03);
+      content: "";
+    }
+    .usp-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .8fr; gap: 70px; align-items: center; }
+    .usp h2 { max-width: 760px; }
+    .usp p { color: #c0d0ca; }
+    .usp-note {
+      padding: 27px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      background: rgba(255,255,255,.05);
+    }
+    .usp-note strong { display: block; margin-bottom: 8px; color: var(--lime); }
+
+    .audience-grid,
+    .mode-grid,
+    .partner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      padding: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(7,20,17,.035);
+    }
+    .card--tint { background: #edf8f3; }
+    .card-label {
+      display: inline-flex;
+      margin-bottom: 26px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: #dff4ea;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
     }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      max-width: 14ch;
-      margin-bottom: 1.5rem;
+    .check-list { display: grid; gap: 16px; padding: 0; margin: 25px 0 32px; list-style: none; }
+    .check-list li { position: relative; padding-left: 29px; }
+    .check-list li::before {
+      position: absolute;
+      top: .45em;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--green-dark);
+      content: "✓";
+      font-size: 11px;
+      font-weight: 900;
     }
-    .hero-lead { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted); max-width: 52ch; margin-bottom: 2.5rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.75rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; transition: all var(--transition); cursor: pointer; border: none; }
-    .btn-primary { background: var(--accent); color: var(--bg-deep); }
-    .btn-primary:hover { background: #d4b87e; opacity: 1; transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--text-muted); opacity: 1; }
 
-    section { padding: 6rem 0; }
-    .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.25rem; }
-    .section-sub { color: var(--text-muted); max-width: 55ch; font-size: 1.05rem; }
+    .founders { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 50px; }
+    .founder {
+      position: relative;
+      overflow: hidden;
+      min-height: 310px;
+      padding: 42px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: var(--radius);
+      background: #0d211b;
+    }
+    .founder::after {
+      position: absolute;
+      right: -40px;
+      bottom: -80px;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(30,206,135,.18);
+      border-radius: 50%;
+      content: "";
+    }
+    .wordmark { margin-bottom: 38px; color: var(--green); font-size: 25px; font-weight: 850; letter-spacing: -.04em; }
+    .wordmark--lab { color: var(--blue); }
+    .founder p { position: relative; z-index: 1; color: #b8cac3; }
+    .founder a { color: var(--white); font-size: 14px; font-weight: 750; }
 
-    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
-    .story-image { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; position: relative; border: 1px solid var(--border); background: var(--bg-card); }
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      margin-top: 52px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+    .process-step { position: relative; min-height: 330px; padding: 32px; background: var(--white); }
+    .process-number { color: var(--green-dark); font-family: Consolas, monospace; font-size: 14px; }
+    .process-icon {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 50px 0 30px;
+      border-radius: 16px;
+      color: var(--green-dark);
+      background: #e5f7ef;
+    }
+    .process-icon svg { width: 29px; height: 29px; }
+    .process-step p { color: var(--muted); font-size: 15px; }
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 19px 23px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--green-dark);
+      background: #edf8f3;
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .flow i { width: 28px; height: 1px; background: #a4cabb; }
 
-    .carousel { width: 100%; height: 100%; position: relative; border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg, rgba(201, 169, 110, 0.18), rgba(109, 139, 114, 0.12)); }
-    .carousel-track { display: flex; height: 100%; transition: transform var(--transition); will-change: transform; }
-    .carousel-slide { min-width: 100%; height: 100%; }
-    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .carousel-btn {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 42px; height: 42px; border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(12, 16, 14, 0.55);
-      color: var(--text);
-      display: inline-flex; align-items: center; justify-content: center;
+    .mode-card { position: relative; padding: 44px; border-radius: 30px; }
+    .mode-card:first-child { color: var(--white); background: #16382e; }
+    .mode-card:last-child { border: 1px solid var(--line); background: var(--white); }
+    .mode-index {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 80px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      font-family: Consolas, monospace;
+    }
+    .mode-card:last-child .mode-index { border-color: var(--line); color: var(--green-dark); }
+    .mode-card:first-child p { color: #c3d4ce; }
+    .mode-card .result { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(127,150,142,.24); }
+
+    .tabs { margin-top: 50px; }
+    .tab-buttons { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tab-button {
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--white);
       cursor: pointer;
-      transition: background var(--transition), border-color var(--transition);
-      user-select: none;
+      font-weight: 750;
     }
-    .carousel-btn:hover { background: rgba(12, 16, 14, 0.72); border-color: rgba(201, 169, 110, 0.35); }
-    .carousel-btn.prev { left: 12px; }
-    .carousel-btn.next { right: 12px; }
-    .carousel-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; padding: 0 16px; }
-    .carousel-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(235, 230, 220, 0.35); border: 1px solid rgba(235, 230, 220, 0.15); transition: transform var(--transition), background var(--transition); }
-    .carousel-dot.active { background: rgba(201, 169, 110, 0.9); transform: scale(1.15); }
+    .tab-button[aria-selected="true"] { color: var(--white); border-color: var(--green-dark); background: var(--green-dark); }
+    .tab-panel { display: none; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .tab-panel.is-active { display: block; }
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table th, .spec-table td { padding: 20px 26px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+    .spec-table th { width: 30%; color: var(--muted); font-size: 14px; font-weight: 650; }
+    .spec-table td { font-size: 15px; }
+    .spec-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; border-top: 1px solid var(--line); background: #f1f7f4; }
 
-    .story-text p { margin-bottom: 1.25rem; color: var(--text-muted); }
-    .story-text p:first-of-type { color: var(--text); font-size: 1.1rem; }
-    .quote { margin-top: 2rem; padding: 1.5rem 0 0 1.5rem; border-left: 2px solid var(--accent); font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; line-height: 1.4; color: var(--text); }
+    .channel-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 20px; }
+    .channel {
+      position: relative;
+      min-height: 330px;
+      padding: 34px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      background: #0e211b;
+    }
+    .channel:first-child { background: linear-gradient(140deg, #154d3a, #0b231b); }
+    .channel-badge { display: inline-block; margin-bottom: 80px; color: var(--green); font-family: Consolas, monospace; font-size: 13px; }
+    .channel h3 { color: var(--white); }
+    .channel p { color: #aebfb9; font-size: 15px; }
+    .channel time { position: absolute; right: 28px; bottom: 24px; color: var(--lime); font-size: 13px; font-weight: 750; }
 
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: border-color var(--transition), transform var(--transition); }
-    .card:hover { border-color: rgba(201, 169, 110, 0.3); transform: translateY(-2px); }
-    .card-icon { width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); border-radius: 8px; font-size: 1.1rem; margin-bottom: 1.25rem; }
-    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.6rem; }
-    .card p { font-size: 0.9rem; color: var(--text-muted); }
-
-    .use-cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3rem; }
-    .use-case { display: flex; gap: 1.25rem; padding: 1.75rem; background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border); }
-    .use-case-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--accent); line-height: 1; flex-shrink: 0; }
-    .use-case h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
-    .use-case p { font-size: 0.875rem; color: var(--text-muted); }
-
-    .infra-section { background: var(--bg-card); border-block: 1px solid var(--border); }
-    .infra-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 3rem; }
-    .infra-item { background: var(--bg-card); padding: 1.75rem 1.5rem; }
-    .infra-item h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-    .infra-item p { font-size: 0.85rem; color: var(--text-muted); }
-
-    .timeline { margin-top: 3rem; display: flex; flex-direction: column; }
-    .timeline-item { display: grid; grid-template-columns: 6rem 1fr; gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
-    .timeline-item:last-child { border-bottom: none; }
-    .timeline-year { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--accent); font-weight: 500; }
-    .timeline-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
-    .timeline-item p { font-size: 0.9rem; color: var(--text-muted); }
-
-    .pricing-banner { margin-top: 3rem; padding: 2.5rem; background: linear-gradient(135deg, var(--accent-soft), transparent); border: 1px solid rgba(201, 169, 110, 0.25); border-radius: var(--radius); text-align: center; }
-    .pricing-banner p { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; line-height: 1.4; max-width: 50ch; margin-inline: auto; }
-    .pricing-banner .note { font-family: 'Manrope', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; }
-
-    .founder { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: start; margin-top: 3rem; padding: 2.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
-    .founder-avatar { width: 176px; height: 176px; border-radius: 50%; background: var(--bg-elevated); border: 2px solid var(--border); overflow: hidden; flex-shrink: 0; }
-    .founder-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .founder h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; margin-bottom: 0.25rem; }
-    .founder-role { font-size: 0.85rem; color: var(--accent); margin-bottom: 1rem; }
-    .founder p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.75rem; }
-
-    .cta-section { text-align: center; padding: 7rem 0; position: relative; overflow: hidden; }
-    .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, var(--accent-soft), transparent 70%); pointer-events: none; }
-    .cta-section .section-title { max-width: 20ch; margin-inline: auto; }
-    .cta-section .section-sub { margin-inline: auto; margin-bottom: 2rem; }
-    .telegram-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; font-weight: 600; padding: 1rem 2rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 999px; color: var(--text) !important; }
-    .telegram-link:hover { border-color: var(--accent); opacity: 1; }
-    .telegram-hint { margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); }
-
-    footer { padding: 2rem 0; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-muted); }
-
-    @media (max-width: 900px) {
-      .story-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .story-image { aspect-ratio: 16/10; max-height: 420px; }
-      .cards { grid-template-columns: 1fr; }
-      .use-cases { grid-template-columns: 1fr; }
-      .infra-list { grid-template-columns: repeat(2, 1fr); }
-      .founder { grid-template-columns: 1fr; text-align: center; }
-      .founder-avatar { margin-inline: auto; }
-      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .use-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 50px; }
+    .use-card {
+      position: relative;
+      min-height: 260px;
+      padding: 36px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .use-card:first-child { grid-row: span 2; min-height: 538px; color: var(--white); background: linear-gradient(145deg, #112d24, #071713); }
+    .use-card p { max-width: 500px; color: var(--muted); }
+    .use-card:first-child p { color: #b9cbc4; }
+    .use-icon { margin-bottom: 50px; color: var(--green-dark); font-family: Consolas, monospace; font-size: 13px; }
+    .use-card:first-child .use-icon { color: var(--green); }
+    .field-lines {
+      position: absolute;
+      right: -20px;
+      bottom: -60px;
+      width: 370px;
+      height: 240px;
+      opacity: .24;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 30px var(--green), 0 0 0 60px var(--green), 0 0 0 90px var(--green);
+      transform: rotate(-15deg);
     }
 
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      section { padding: 4rem 0; }
-      .infra-list { grid-template-columns: 1fr; }
+    .partner-grid { grid-template-columns: repeat(3, 1fr); }
+    .partner-card { display: flex; flex-direction: column; min-height: 360px; padding: 34px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .partner-card p { color: var(--muted); font-size: 15px; }
+    .partner-card .button { align-self: flex-start; margin-top: auto; }
+    .network {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 70px;
+      align-items: center;
+      padding: 62px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .network-copy p { max-width: 650px; color: var(--muted); }
+    .network-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .network-preview {
+      padding: 30px;
+      border-radius: 24px;
+      color: var(--white);
+      background: var(--night);
+    }
+    .network-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 34px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .network-status::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(30,206,135,.12);
+      content: "";
+    }
+    .network-preview p { color: #a9bdb5; font-size: 14px; }
+    .partner-slots { display: grid; gap: 10px; margin-top: 25px; }
+    .partner-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 17px;
+      border: 1px dashed #38564c;
+      border-radius: 13px;
+      color: #bed0c9;
+      font-size: 13px;
+    }
+    .partner-slot span:last-child { color: #718b81; }
+
+    .roadmap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 70px; }
+    .roadmap::before { position: absolute; top: 18px; right: 0; left: 0; height: 1px; background: #315046; content: ""; }
+    .milestone { position: relative; padding-top: 55px; }
+    .milestone::before {
+      position: absolute;
+      top: 9px;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border: 5px solid var(--night);
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+      content: "";
+    }
+    .milestone time { color: var(--green); font-family: Consolas, monospace; font-size: 14px; }
+    .milestone ul { color: #b3c7bf; }
+
+    .faq { max-width: 930px; margin: 50px auto 0; }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary {
+      position: relative;
+      padding: 26px 58px 26px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      position: absolute;
+      top: 25px;
+      right: 5px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      content: "+";
+      transition: transform .2s ease;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { max-width: 800px; padding: 0 0 26px; color: var(--muted); }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: 70px;
+      border-radius: 34px;
+      color: var(--white);
+      background: linear-gradient(135deg, #0c3227, #071713);
+      box-shadow: var(--shadow);
+    }
+    .contact::after {
+      position: absolute;
+      right: -100px;
+      bottom: -180px;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(30,206,135,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(30,206,135,.05), 0 0 0 110px rgba(30,206,135,.025);
+      content: "";
+    }
+    .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .75fr; gap: 80px; }
+    .contact p { color: #b7c9c2; }
+    .contact-list { display: grid; align-content: start; gap: 10px; padding: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.04); }
+    .contact-list span { color: #8fa79e; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .contact-list strong { margin-bottom: 10px; font-size: 17px; }
+
+    footer { padding: 32px 0; color: #849a92; background: var(--night); font-size: 13px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+
+    @media (max-width: 980px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 120px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-visual { min-height: 500px; }
+      .section-head--split, .usp-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .network { grid-template-columns: 1fr; gap: 35px; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .process { grid-template-columns: repeat(2, 1fr); }
+      .channel-grid { grid-template-columns: 1fr 1fr; }
+      .channel:first-child { grid-column: span 2; }
+      .partner-grid { grid-template-columns: 1fr; }
+      .partner-card { min-height: 0; }
+      .network { padding: 34px 26px; border-radius: 24px; }
+    }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .section { padding: 76px 0; }
+      .nav { min-height: 72px; }
+      .nav-cta { display: none; }
+      .hero, .hero-inner { min-height: 760px; }
+      .hero-copy { padding-top: 50px; }
+      .hero-visual { display: none; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric { padding: 22px 12px; }
+      .usp, .contact { padding: 36px 26px; border-radius: 24px; }
+      .audience-grid, .mode-grid, .founders, .use-grid, .roadmap { grid-template-columns: 1fr; }
+      .card, .mode-card { padding: 28px; }
+      .process { grid-template-columns: 1fr; }
+      .process-step { min-height: 250px; }
+      .process-icon { margin: 30px 0 22px; }
+      .mode-index { margin-bottom: 45px; }
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table th, .spec-table td { display: block; }
+      .spec-table tr { padding: 17px 20px; border-bottom: 1px solid var(--line); }
+      .spec-table th, .spec-table td { width: 100%; padding: 0; border: 0; }
+      .spec-table th { margin-bottom: 5px; }
+      .spec-cta { align-items: flex-start; flex-direction: column; }
+      .channel-grid { grid-template-columns: 1fr; }
+      .channel:first-child { grid-column: auto; }
+      .use-card:first-child { grid-row: auto; min-height: 380px; }
+      .roadmap { gap: 20px; }
+      .roadmap::before { top: 0; bottom: 0; left: 9px; width: 1px; height: auto; }
+      .milestone { padding: 0 0 35px 45px; }
+      .milestone::before { top: 0; }
+      .contact-list { padding: 22px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo">Ти<span>шина</span></a>
-      <ul class="nav-links">
-        <li><a href="#story">История</a></li>
-        <li><a href="#vision">Концепция</a></li>
-        <li><a href="#for-whom">Для кого</a></li>
-        <li><a href="#infrastructure">Инфраструктура</a></li>
-        <li><a href="#timeline">Сроки</a></li>
-        <li><a href="#founder">Обо мне</a></li>
-        <li><a href="#contact" class="nav-cta">Связаться</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <header class="hero" style="--hero-image: url('./images/1.jpg');">
-    <div class="hero-bg" role="img" aria-label="Алтай: горы и простор"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">Частная резиденция · Алтай</div>
-      <h1 class="serif">Звенящая тишина. Привычный комфорт.</h1>
-      <p class="hero-lead">Создаю место в высокогорье Алтая — для семьи, друзей и закрытого круга. Эстетика швейцарских Альп, но рядом с Чуйским трактом и бескрайней степью.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Хочу узнать больше</a>
-        <a href="#vision" class="btn btn-ghost">О проекте</a>
-      </div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="Сверхточно — на главную">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Сверхточно</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#product">Продукт</a>
+        <a href="#modes">Режимы</a>
+        <a href="#applications">Применение</a>
+        <a href="#partners">Партнёры</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="nav-cta" href="#contact">Обсудить пилот</a>
+      </nav>
     </div>
   </header>
 
-  <section id="story">
-    <div class="container">
-      <div class="section-label">Откуда идея</div>
-      <h2 class="section-title serif">Алтай — как Альпы.<br>Но комфорт можно улучшить</h2>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Навигация нового поколения</div>
+          <h1>Точное позиционирование <span>там, где работает</span> ваша техника</h1>
+          <p class="lead">Сервис навигационных коррекций и бортовое устройство «Вектор» для производителей оборудования, интеграторов и дилеров.</p>
+          <p class="lead">Подключайте современную технику через программную интеграцию или добавляйте точное позиционирование в существующий парк без замены установленного оборудования.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#contact">Обсудить интеграцию
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button--ghost" href="#specs">Технические характеристики</a>
+          </div>
+          <div class="release"><span class="release-dot"></span> LTE-версия «Вектора» с доступом по белым спискам ожидается в IV квартале 2026 года</div>
+        </div>
+        <div class="hero-visual" aria-label="Схема подключения устройства к каналам связи">
+          <div class="orbit"></div>
+          <span class="signal-path path-1"></span><span class="signal-path path-2"></span>
+          <span class="signal-path path-3"></span><span class="signal-path path-4"></span>
+          <div class="signal-node node-lte">LTE</div>
+          <div class="signal-node node-lband">L-band</div>
+          <div class="signal-node node-rtk">RTK</div>
+          <div class="signal-node node-cors">CORS</div>
+          <div class="device">
+            <div class="device-brand">Вектор</div>
+            <div class="device-status"><i></i><i></i><i></i></div>
+            <div class="device-screen">STATUS <b>FIXED</b><br>MODE PPP / RTK<br>LINK <b>ACTIVE</b><br>LAT 55.7522</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="story-grid">
-        <div class="story-image">
-          <div class="carousel" id="storyCarousel" aria-label="Фотографии из поездки">
-            <div class="carousel-track" id="storyCarouselTrack">
-              <div class="carousel-slide"><img src="./images/1.jpg" alt="Алтай — фото 1" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/2.jpg" alt="Алтай — фото 2" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/3.jpg" alt="Алтай — фото 3" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/4.jpg" alt="Алтай — фото 4" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/5.jpg" alt="Алтай — фото 5" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/6.jpg" alt="Алтай — фото 6" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/7.jpg" alt="Алтай — фото 7" loading="lazy"></div>
-              <div class="carousel-slide"><img src="./images/8.jpg" alt="Алтай — фото 8" loading="lazy"></div>
+    <div class="metrics">
+      <div class="container metric-grid">
+        <div class="metric"><strong>2 режима</strong><span>RTK и PPP</span></div>
+        <div class="metric"><strong>3 канала</strong><span>LTE, L-band, УКВ</span></div>
+        <div class="metric"><strong>CORS</strong><span>инфраструктура коррекций</span></div>
+        <div class="metric"><strong>1 устройство</strong><span>доставка и вычисление</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="product">
+      <div class="container">
+        <div class="usp">
+          <div class="usp-grid">
+            <div>
+              <div class="eyebrow">Ключевое преимущество LTE</div>
+              <h2>Работа по белым спискам</h2>
+              <p>«Сверхточно» предусматривает доставку коррекций через разрешённый контур мобильной связи. Когда оператор ограничивает общий доступ к мобильному интернету, обмен данными с заранее внесёнными в белый список ресурсами может продолжаться.</p>
+              <p>Для пользователя это означает более устойчивый доступ к поправкам в периоды ограничений — при условии, что сотовая сеть работает, а инфраструктура сервиса включена оператором в белый список.</p>
             </div>
-            <button class="carousel-btn prev" type="button" aria-label="Предыдущее фото" id="storyCarouselPrev">‹</button>
-            <button class="carousel-btn next" type="button" aria-label="Следующее фото" id="storyCarouselNext">›</button>
-            <div class="carousel-dots" aria-hidden="true" id="storyCarouselDots"></div>
+            <div class="usp-note">
+              <strong>Штатный разрешённый контур</strong>
+              Это не обход блокировок. Доступ организуется оператором связи только к разрешённым ресурсам «Сверхточно».
+              <br><br>
+              <span class="fineprint" style="color:#93aaa1">При полном отключении сотовой сети LTE-канал недоступен; для таких территорий предусмотрена версия с L-band.</span>
+            </div>
           </div>
         </div>
-        <div class="story-text">
-          <p>После поездки на очередной старт по триатлону (Wild Siberia) понял, что Алтай — это то место, куда точно хочется возвращаться.</p>
-          <p>По природной красоте Алтай не уступает австрийским и швейцарским Альпам, однако над комфортом точно можно поработать — в высокогорье едва ли можно найти мало‑мальски приятный комфорт и сервис.</p>
-          <p>Это натолкнуло на мысль и желание сделать «базу» для своих: место с тишиной и простором, но с привычной инфраструктурой.</p>
-          <blockquote class="quote">«Звенящая тишина — и привычный комфорт, который не нужно “добывать”.»</blockquote>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="vision">
-    <div class="container">
-      <div class="section-label">Концепция</div>
-      <h2 class="section-title serif">Что такое «Тишина»</h2>
-      <p class="section-sub">Частная резиденция для семьи, друзей и закрытого круга. До 10–15 гостей — одна компания, полная приватность.</p>
-
-      <div class="cards">
-        <article class="card">
-          <div class="card-icon">◇</div>
-          <h3>Тишина и простор</h3>
-          <p>Высокогорье, звенящая тишина, виды на степь и вершины. Без соседних корпусов и толп туристов.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">◈</div>
-          <h3>Высокий уровень комфорта</h3>
-          <p>Альпийские шале, центральное отопление, связь, баня, кухня — всё продумано для зимы.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">◎</div>
-          <h3>Закрытый круг</h3>
-          <p>Для семьи, друзей и знакомых — «для своих». Одна группа за раз, без параллельных заездов.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="for-whom" style="background: var(--bg-card); border-block: 1px solid var(--border);">
-    <div class="container">
-      <div class="section-label">Для кого</div>
-      <h2 class="section-title serif">Как можно провести время</h2>
-      <p class="section-sub">Летом и зимой. С детьми, с родителями, с партнёрами по бизнесу — или вдвоём.</p>
-
-      <div class="use-cases">
-        <div class="use-case">
-          <div class="use-case-num">01</div>
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head section-head--split">
           <div>
-            <h3>Семейный отдых</h3>
-            <p>Квадроциклы, лошади, костёр, баня. Детские спальни, безопасная территория, управляющий на месте.</p>
+            <div class="eyebrow">Точность как готовый сервис</div>
+            <h2>Вся технологическая цепочка — в одном решении</h2>
           </div>
+          <p class="lead">Инфраструктура, программный расчёт коррекций, канал доставки и вычислитель на борту техники.</p>
         </div>
-        <div class="use-case">
-          <div class="use-case-num">02</div>
+        <div class="audience-grid">
+          <article class="card">
+            <span class="card-label">Производителям</span>
+            <h3>Быстрый путь к высокоточному позиционированию</h3>
+            <ul class="check-list">
+              <li>Программная интеграция с передачей рассчитанного решения.</li>
+              <li>Несколько каналов получения коррекций.</li>
+              <li>Адаптация под оборудование, протоколы и сценарии.</li>
+              <li>Не нужно самостоятельно строить всю инфраструктуру.</li>
+            </ul>
+            <a class="button button--outline" href="#contact">Обсудить интеграцию</a>
+          </article>
+          <article class="card card--tint">
+            <span class="card-label">Дилерам</span>
+            <h3>Вернуть в работу установленный парк</h3>
+            <ul class="check-list">
+              <li>Российский сервис для западного оборудования, поддержка которого стала труднодоступна после 2022 года.</li>
+              <li>Подключение без глубокой интеграции и замены всего комплекта.</li>
+              <li>Монетизация установленного парка и продление срока его службы.</li>
+              <li>Меньше зависимости от зарубежных сервисов коррекций.</li>
+            </ul>
+            <a class="button button--outline" href="#contact">Обсудить партнёрство</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Кто создаёт «Сверхточно»</div>
+          <h2>Опыт связи и навигации<br>в одном проекте</h2>
+          <p class="lead">Две технологические компании объединяют зрелые компетенции в навигации, программном обеспечении и передаче данных.</p>
+        </div>
+        <div class="founders">
+          <article class="founder">
+            <div class="wordmark">GTNT</div>
+            <h3>Мультисервисный оператор связи</h3>
+            <p>Работает с 2007 года, развивает спутниковые, сотовые и беспроводные решения. Оператор российского сегмента сети Thuraya.</p>
+            <a href="https://gtnt.ru/" target="_blank" rel="noopener">Перейти на сайт ↗</a>
+          </article>
+          <article class="founder">
+            <div class="wordmark wordmark--lab">Лаборатория навигации</div>
+            <h3>Разработчик точного позиционирования</h3>
+            <p>Серверное ПО для PPP и RTK, клиентское PPP-решение и команда с многолетним опытом разработки высокоточных GNSS-систем.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--split">
           <div>
-            <h3>Друзья и совместные заезды</h3>
-            <p>Три семьи, общий павильон, разговоры у костра. Летом — трейлы и степь, зимой — баня и камин.</p>
+            <div class="eyebrow">Технология</div>
+            <h2>Как формируются коррекции</h2>
           </div>
+          <p class="lead">Точные координаты появляются в результате работы целой технологической системы.</p>
         </div>
-        <div class="use-case">
-          <div class="use-case-num">03</div>
+        <div class="process">
+          <article class="process-step">
+            <span class="process-number">01</span>
+            <div class="process-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16v-7M3 20h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>CORS</h3>
+            <p>Сеть референцных станций непрерывно принимает спутниковые измерения.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">02</span>
+            <div class="process-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h2l1.5-4 2.5 8 1.5-4H18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Расчёт</h3>
+            <p>Серверная платформа оценивает ошибки и вычисляет коррекции.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">03</span>
+            <div class="process-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16.5a11 11 0 0 1 16 0M7 13a7 7 0 0 1 10 0m-7 3.5a3 3 0 0 1 4 0M12 20h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Доставка</h3>
+            <p>Коррекции передаются по LTE, L-band или УКВ.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">04</span>
+            <div class="process-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s6-5.3 6-11a6 6 0 1 0-12 0c0 5.7 6 11 6 11Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3>Позиция</h3>
+            <p>Вычислитель формирует виртуальную базу или готовые координаты.</p>
+          </article>
+        </div>
+        <div class="flow"><span>Спутники</span><i></i><span>CORS</span><i></i><span>Программный расчёт</span><i></i><span>Канал связи</span><i></i><span>Вектор</span><i></i><span>Координаты</span></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="modes">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Архитектура продукта</div>
+          <h2>«Вектор»: одно устройство — два режима</h2>
+          <p class="lead">Совместимость с существующим парком или нативная интеграция в новое поколение техники.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <div class="mode-index">01</div>
+            <h3>RTK / виртуальная база</h3>
+            <p>Устройство «Вектор» формирует поток виртуальной базовой станции. Автопилот воспринимает его как данные от обычной физической RTK-базы.</p>
+            <ul class="check-list">
+              <li>Без изменения ПО производителя.</li>
+              <li>Быстрый пилот на существующей технике.</li>
+              <li>Совместимый GNSS-приёмник рассчитывает позицию.</li>
+            </ul>
+            <div class="result"><strong>Результат:</strong> модернизация без замены всего комплекта.</div>
+          </article>
+          <article class="mode-card">
+            <div class="mode-index">02</div>
+            <h3>PPP / готовое решение</h3>
+            <p>Устройство «Вектор» получает GNSS-измерения от техники, применяет PPP-коррекции и рассчитывает позицию на собственном вычислителе.</p>
+            <ul class="check-list">
+              <li>Готовые координаты и параметры качества.</li>
+              <li>Согласованный интерфейс и протокол.</li>
+              <li>Для автопилотов, дронов и роботов.</li>
+            </ul>
+            <div class="result"><strong>Результат:</strong> нативное позиционное решение в продукте производителя.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="section-head section-head--split">
           <div>
-            <h3>Бизнес-ретрит</h3>
-            <p>2–3 дня стратсессии: проектор, тишина, связь, повар. 8–12 человек, одна команда.</p>
+            <div class="eyebrow">Технические характеристики</div>
+            <h2>Что получает пользователь</h2>
+          </div>
+          <p class="lead">Точные значения фиксируются в спецификации пилота и зависят от оборудования, условий приёма, канала связи и территории.</p>
+        </div>
+        <div class="tabs">
+          <div class="tab-buttons" role="tablist" aria-label="Режим позиционирования">
+            <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="panel-rtk" id="tab-rtk">RTK / VRS</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-ppp" id="tab-ppp">PPP</button>
+          </div>
+          <div class="tab-panel is-active" id="panel-rtk" role="tabpanel" aria-labelledby="tab-rtk">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Выходные данные</th><td>Поток коррекций виртуальной базовой станции для расчёта позиции внешним GNSS-оборудованием.</td></tr>
+                <tr><th>Точность</th><td>Сантиметровый класс при совместимом оборудовании, фиксированном RTK-решении и благоприятных условиях.</td></tr>
+                <tr><th>Фиксированное решение</th><td>Зависит от приёмника, видимости спутников, инфраструктуры и качества канала.</td></tr>
+                <tr><th>Формат и интерфейс</th><td>Согласуются с протоколами автопилота или подруливающего устройства.</td></tr>
+                <tr><th>Требования</th><td>Многочастотный GNSS-приёмник с поддержкой согласованного формата RTK-коррекций.</td></tr>
+                <tr><th>Зона работы</th><td>Территории, обеспеченные сетью CORS и сервисом виртуальной базовой станции.</td></tr>
+              </tbody>
+            </table>
+            <div class="spec-cta"><span>Доступность зависит от регионального покрытия.</span><a class="button button--primary" href="#contact">Проверить регион</a></div>
+          </div>
+          <div class="tab-panel" id="panel-ppp" role="tabpanel" aria-labelledby="tab-ppp">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Выходные данные</th><td>Рассчитанные координаты и согласованные параметры качества навигационного решения.</td></tr>
+                <tr><th>Точность</th><td>Целевые значения по горизонтали и высоте подтверждаются в ходе пилота.</td></tr>
+                <tr><th>Время сходимости</th><td>Зависит от приёмника, созвездий, частот, видимости спутников и непрерывности коррекций.</td></tr>
+                <tr><th>Частота решения</th><td>Настраивается под требования интегрируемой системы в пределах возможностей оборудования.</td></tr>
+                <tr><th>Входные данные</th><td>Сырые измерения совместимого внешнего многочастотного GNSS-приёмника.</td></tr>
+                <tr><th>Каналы</th><td>LTE; L-band после выхода версии; УКВ для согласованных конфигураций.</td></tr>
+              </tbody>
+            </table>
+            <div class="spec-cta"><span>Интерфейс и протокол согласуются с производителем.</span><a class="button button--primary" href="#contact">Запросить требования</a></div>
           </div>
         </div>
-        <div class="use-case">
-          <div class="use-case-num">04</div>
-          <div>
-            <h3>Активности</h3>
-            <p>Трейлы, вело по тракту, рыбалка, снегоходы, вертолётные дни. Не нужно ничего организовывать самим.</p>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Связь</div>
+          <h2>Канал под условия эксплуатации</h2>
+        </div>
+        <div class="channel-grid">
+          <article class="channel">
+            <span class="channel-badge">01 / LTE</span>
+            <h3>Управляемый доступ</h3>
+            <p>Работа через разрешённый оператором контур и белые списки, в том числе при ограничении общего доступа к мобильному интернету.</p>
+            <time datetime="2026-Q4">IV квартал 2026</time>
+          </article>
+          <article class="channel">
+            <span class="channel-badge">02 / L-BAND</span>
+            <h3>Вдали от наземных сетей</h3>
+            <p>Спутниковая доставка для удалённых территорий и маршрутов.</p>
+            <time datetime="2027-Q1">I квартал 2027</time>
+          </article>
+          <article class="channel">
+            <span class="channel-badge">03 / УКВ</span>
+            <h3>Локальная инфраструктура</h3>
+            <p>Для проектов, где радиоканал уже применяется или предусмотрен архитектурой.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="applications">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Применение</div>
+          <h2>Для техники, которая должна<br>знать своё положение</h2>
+        </div>
+        <div class="use-grid">
+          <article class="use-card">
+            <div class="use-icon">01 / AGRI</div>
+            <h3>Точное земледелие</h3>
+            <p>Автоматическое и параллельное вождение, повторяемость траекторий и работа с существующим парком автопилотов.</p>
+            <div class="field-lines" aria-hidden="true"></div>
+          </article>
+          <article class="use-card">
+            <div class="use-icon">02 / UAV</div>
+            <h3>Агродроны</h3>
+            <p>Точные маршруты, привязка операций к координатам и интеграция в систему управления.</p>
+          </article>
+          <article class="use-card">
+            <div class="use-icon">03 / MARINE</div>
+            <h3>Морская навигация</h3>
+            <p>Позиционирование судов и специальной техники вдали от устойчивого наземного канала.</p>
+          </article>
+          <article class="use-card">
+            <div class="use-icon">04 / ROBOTICS</div>
+            <h3>Робототехника</h3>
+            <p>Координатная основа для автономных машин и промышленных роботов.</p>
+          </article>
+        </div>
+        <p class="fineprint" style="margin-top:22px">Характеристики и готовность решения подтверждаются отдельно для каждого отраслевого сценария.</p>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Партнёрство</div>
+          <h2>От проверки совместимости<br>до серийного применения</h2>
+        </div>
+        <div class="partner-grid">
+          <article class="partner-card">
+            <span class="card-label">Производитель</span>
+            <h3>Интеграция в продукт</h3>
+            <p>Определяем архитектуру, протокол обмена и требования. Проводим стендовую проверку и пилот на технике.</p>
+            <a class="button button--outline" href="#contact">Обсудить интеграцию</a>
+          </article>
+          <article class="partner-card">
+            <span class="card-label">Дилер</span>
+            <h3>Возвращение парка в работу</h3>
+            <p>Проверяем западное оборудование из установленного парка и тестируем российский сервис коррекций в вашем регионе.</p>
+            <a class="button button--outline" href="#contact">Запустить пилот</a>
+          </article>
+          <article class="partner-card">
+            <span class="card-label">Отрасль</span>
+            <h3>Специальный проект</h3>
+            <p>Адаптируем доставку коррекций и навигационное решение под морскую, добывающую или робототехническую систему.</p>
+            <a class="button button--outline" href="#contact">Обсудить сценарий</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="network">
+          <div class="network-copy">
+            <div class="eyebrow">Партнёры</div>
+            <h2>Продажи через партнёрскую сеть</h2>
+            <p>Устройство «Вектор» будет доступно через производителей техники, интеграторов и дилеров. Прямые продажи со стороны «Сверхточно» не планируются.</p>
+            <p>Партнёры помогут подобрать конфигурацию, проверить доступность сервиса в регионе, установить оборудование и обеспечить сопровождение.</p>
+            <div class="network-actions">
+              <a class="button button--primary" href="#contact">Стать партнёром</a>
+              <a class="button button--outline" href="#contact">Узнать о начале продаж</a>
+            </div>
+          </div>
+          <div class="network-preview">
+            <div class="network-status">Партнёрская сеть формируется</div>
+            <h3>Здесь появятся авторизованные компании</h3>
+            <p>Перед началом поставок мы опубликуем регионы работы, специализацию и контакты каждого партнёра.</p>
+            <div class="partner-slots" aria-label="Будущие категории партнёров">
+              <div class="partner-slot"><span>Производители техники</span><span>скоро</span></div>
+              <div class="partner-slot"><span>Дилеры и интеграторы</span><span>скоро</span></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="infra-section" id="infrastructure">
-    <div class="container">
-      <div class="section-label">Что строим</div>
-      <h2 class="section-title serif">Небольшой комплекс шале</h2>
-      <p class="section-sub">Небольшой комплекс альпийских шале на 30–40 сотках. Район Акташа и Чуйского тракта — с быстрым доступом к степи Курая и высокогорью.</p>
-
-      <div class="infra-list">
-        <div class="infra-item"><h4>Жильё</h4><p>Несколько отдельно стоящих небольших домов на 3–5 человек</p></div>
-        <div class="infra-item"><h4>Павильон</h4><p>Кухня‑гостиная с зоной отдыха, конференц‑залом и спортзалом</p></div>
-        <div class="infra-item"><h4>Баня</h4><p>Баня, купель, костровая зона, террасы с видами</p></div>
-        <div class="infra-item"><h4>Активности</h4><p>Квадро, велосипеды, снегоходы, трейлы, лошади, рыбалка — или тишина на террасе</p></div>
-        <div class="infra-item"><h4>Спорт</h4><p>Всё для летнего и зимнего спорта: тренажёрный зал, дорожка, велостанок</p></div>
-        <div class="infra-item"><h4>Сервис</h4><p>Управляющий круглый год + персонал, повар, трансфер, техника</p></div>
-        <div class="infra-item"><h4>Инженерия</h4><p>Газ, вода, канализация, генератор, интернет, видеонаблюдение</p></div>
-        <div class="infra-item"><h4>Перспектива</h4><p>Площадка под вертолёт и канюшня в генплане. Медицина ≤ 1 часа, зимний подъезд</p></div>
+    <section class="section section--dark" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Roadmap</div>
+          <h2>Две версии.<br>Последовательный запуск.</h2>
+        </div>
+        <div class="roadmap">
+          <article class="milestone">
+            <time datetime="2026-Q4">IV квартал 2026</time>
+            <h3>LTE-версия «Вектора»</h3>
+            <ul>
+              <li>коррекции через мобильную сеть;</li>
+              <li>доступ по белым спискам;</li>
+              <li>режим виртуальной RTK-базы;</li>
+              <li>PPP-интеграция в согласованных пилотах.</li>
+            </ul>
+          </article>
+          <article class="milestone">
+            <time datetime="2027-Q1">I квартал 2027</time>
+            <h3>Версия с L-band</h3>
+            <ul>
+              <li>спутниковая доставка коррекций;</li>
+              <li>работа без устойчивого LTE-покрытия;</li>
+              <li>сценарии для удалённых объектов и автономных систем.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="fineprint" style="margin-top:38px;color:#8fa59d">Указаны ожидаемые сроки. Состав функций и даты серийной доступности могут уточняться по результатам разработки и пилотных внедрений.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="timeline">
-    <div class="container">
-      <div class="section-label">Roadmap</div>
-      <h2 class="section-title serif">Поэтапный план</h2>
-      <p class="section-sub">Сначала — разведка и проект. Затем — земля, инженерия и первый дом. Старт заездов для закрытого круга — с 2028 года.</p>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-year">2026</div>
-          <div><h3>Разведка</h3><p>Test-drive локаций летом и зимой. Выбор участка, старт проектирования с архитектором.</p></div>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head" style="text-align:center">
+          <div class="eyebrow">FAQ</div>
+          <h2>Частые вопросы</h2>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2027</div>
-          <div><h3>Земля и первый дом</h3><p>Покупка участка, котельная, инженерия, гостевой дом №1. Семья может приезжать летом.</p></div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2028</div>
-          <div><h3>Старт аренды</h3><p>Баня, общий павильон, служебный дом. Первые заезды для закрытого круга.</p></div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2029–30</div>
-          <div><h3>Полный комплекс</h3><p>Остальные дома и ландшафт. Резиденция в финальном виде.</p></div>
-        </div>
-      </div>
-
-      <div class="pricing-banner">
-        <p>Уровень сервиса — private chalet в горах. Премиум, без массового туризма.</p>
-        <p class="note">Закрытый круг · цены и даты — по запросу</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="founder">
-    <div class="container">
-      <div class="section-label">Обо мне</div>
-      <h2 class="section-title serif">Иван Скакун</h2>
-
-      <div class="founder">
-        <div class="founder-avatar">
-          <img src="./images/ava.jpg" alt="Иван Скакун" loading="lazy">
-        </div>
-        <div>
-          <p class="founder-role">Технологический предприниматель · CEO/со‑основатель · увлечённый триатлет‑любитель</p>
-          <p>Мне 38 лет, живу в Королёве, женат, трое детей. Делаю deep‑tech бизнес: создаём решения высокоточной спутниковой навигации. Преподаю курс про ГНСС на Физтехе.</p>
-          <p>Энергию черпаю в циклических видах спорта (длинный триатлон, лыжи, трейлы). «Тишина» — проект про место, куда хочется возвращаться: природа и простор без отказа от привычного комфорта.</p>
-          <p style="margin-top: 1rem; font-size: 0.9rem;">
-            <a href="http://geostar.space" target="_blank" rel="noopener">geostar.space</a>
-          </p>
+        <div class="faq">
+          <details>
+            <summary>Нужно ли менять уже установленный автопилот?</summary>
+            <p>Не обязательно. Если оборудование поддерживает согласованный формат RTK-коррекций, устройство «Вектор» может работать в режиме виртуальной базовой станции без программной интеграции. Совместимость проверяется по модели приёмника, интерфейсам и протоколам.</p>
+          </details>
+          <details>
+            <summary>Чем виртуальная база отличается от физической RTK-базы?</summary>
+            <p>Физическая база формирует коррекции из одной точки. В виртуальной базовой станции данные рассчитываются программно на основе сети CORS для района работы пользователя. Для приёмника результат выглядит как поток от расположенной рядом RTK-базы.</p>
+          </details>
+          <details>
+            <summary>Где доступен RTK-режим?</summary>
+            <p>На территориях, где есть необходимое покрытие CORS и работает сервис виртуальной базовой станции. Перед пилотом мы проверяем доступность для указанного региона и площадки.</p>
+          </details>
+          <details>
+            <summary>Как работает доступ через LTE?</summary>
+            <p>Ресурсы сервиса и оборудование проходят согласованную с оператором процедуру допуска по белым спискам. Передача может продолжаться, когда ограничен общий доступ к мобильному интернету, но разрешённые ресурсы доступны. Белый список не помогает при полном отключении сотовой сети или отсутствии радиопокрытия.</p>
+          </details>
+          <details>
+            <summary>Что произойдёт при потере канала связи?</summary>
+            <p>Поведение зависит от режима, оборудования и продолжительности перерыва. Допустимое время работы без новых коррекций, логика восстановления и переключение каналов фиксируются в спецификации интеграции.</p>
+          </details>
+          <details>
+            <summary>Какую точность обеспечивает сервис?</summary>
+            <p>Для RTK ожидается сантиметровый класс при фиксированном решении и соблюдении требований. Целевые параметры PPP и гарантируемые значения обоих режимов подтверждаются в пилоте.</p>
+          </details>
+          <details>
+            <summary>Когда устройство «Вектор» будет доступно?</summary>
+            <p>Выход LTE-версии «Вектора» с доступом к коррекциям по белым спискам ожидается в IV квартале 2026 года, версии с L-band — в I квартале 2027 года. До серийного выпуска можно обсудить совместимость и участие в пилоте.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-section" id="contact">
-    <div class="container" style="position: relative;">
-      <div class="section-label">Контакты</div>
-      <h2 class="section-title serif">Интересно? Напишите</h2>
-      <p class="section-sub">Проект на стадии концепции. Собираю обратную связь от тех, кому откликается идея. Расскажу подробнее и добавлю в список на первые заезды.</p>
-      <a href="https://t.me/not_old_scientist" class="telegram-link" target="_blank" rel="noopener">
-        Telegram: @not_old_scientist
-      </a>
-      <p class="telegram-hint">Обычно отвечаю в течение дня</p>
-    </div>
-  </section>
+    <section class="section section--compact" id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="contact-grid">
+            <div>
+              <div class="eyebrow">Следующий шаг</div>
+              <h2>Давайте проверим ваш сценарий</h2>
+              <p>Расскажите, какое оборудование вы производите или продаёте, где оно работает и какой способ интеграции вам нужен. Мы оценим доступность сервиса, совместимость и предложим формат пилота.</p>
+              <a class="button button--primary" href="#contact-details">Обсудить интеграцию или пилот</a>
+            </div>
+            <div class="contact-list" id="contact-details">
+              <span>Контакт</span>
+              <strong>[имя и должность]</strong>
+              <span>Телефон</span>
+              <strong>[номер]</strong>
+              <span>Электронная почта</span>
+              <strong>[адрес]</strong>
+              <p class="fineprint" style="margin:8px 0 0;color:#8fa79e">Перед публикацией замените поля на актуальные контактные данные.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>© 2026 Тишина · Частная резиденция на Алтае · Проект в разработке</p>
+    <div class="container footer-inner">
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span><span>Сверхточно</span></a>
+      <span>Точное позиционирование для производителей, интеграторов и дилеров.</span>
+      <span>© 2026</span>
     </div>
   </footer>
 
   <script>
-    // Story carousel
-    (() => {
-      const track = document.getElementById('storyCarouselTrack');
-      const prev = document.getElementById('storyCarouselPrev');
-      const next = document.getElementById('storyCarouselNext');
-      const dotsRoot = document.getElementById('storyCarouselDots');
-      if (!track || !prev || !next || !dotsRoot) return;
+    const tabButtons = document.querySelectorAll('[role="tab"]');
+    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
 
-      const slides = Array.from(track.querySelectorAll('.carousel-slide'));
-      const count = slides.length;
-      let idx = 0;
-
-      const dots = slides.map((_, i) => {
-        const d = document.createElement('span');
-        d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-        dotsRoot.appendChild(d);
-        return d;
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach((item) => item.setAttribute('aria-selected', 'false'));
+        tabPanels.forEach((panel) => panel.classList.remove('is-active'));
+        button.setAttribute('aria-selected', 'true');
+        document.getElementById(button.getAttribute('aria-controls')).classList.add('is-active');
       });
-
-      function render() {
-        track.style.transform = `translateX(${-idx * 100}%)`;
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-
-      function clampIndex(i) {
-        if (i < 0) return count - 1;
-        if (i >= count) return 0;
-        return i;
-      }
-
-      prev.addEventListener('click', () => { idx = clampIndex(idx - 1); render(); });
-      next.addEventListener('click', () => { idx = clampIndex(idx + 1); render(); });
-
-      const root = document.getElementById('storyCarousel');
-      root?.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') { idx = clampIndex(idx - 1); render(); }
-        if (e.key === 'ArrowRight') { idx = clampIndex(idx + 1); render(); }
-      });
-    })();
+    });
   </script>
 </body>
 </html>
-
